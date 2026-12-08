@@ -1,41 +1,54 @@
 name: page
 
-#在代码push到main分支执行
+# 在代码 push 到 main 分支时自动构建并部署到 GitHub Pages
 on:
   workflow_dispatch: {}
   push:
     branches:
       - main
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
   build:
-  #使用ubuntu系统
     runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v3
+      - name: Checkout repository and submodules
+        uses: actions/checkout@v4
         with:
-          submodules: 'recursive'
-      # - uses: pnpm/action-setup@v2.2.1
-      #   with:
-      #     version: 7.1.7
-      - uses: actions/setup-node@v4
+          submodules: recursive
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          node-version: '22.18.0'
+          node-version: '22'
           cache: 'npm'
-        # forks do not have access to secrets so just skip this
-      - run: npm install
-      - run: npm run docs:build
 
+      - name: Install dependencies
+        run: npm install
 
-      - uses: actions/configure-pages@v4
-      - uses: actions/upload-pages-artifact@v3
+      - name: Build documentation site
+        run: npm run docs:build
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          path: .vitepress/dist
-      - name: Deploy
+          path: dist
+
+      - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+

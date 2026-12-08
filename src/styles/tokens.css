@@ -1,0 +1,140 @@
+/* Stitch Editorial Knowledge Base Design Tokens */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg-canvas: #fcfcfb;
+  --bg-sidebar: #f5f5f2;
+  --bg-surface: #ffffff;
+  --bg-subtle: #efefe9;
+  --bg-hover: #eaeae3;
+  --bg-topbar: rgba(252, 252, 251, 0.86);
+  --bg-code: #f6f7f9;
+  --bg-code-header: #eceef2;
+  --bg-inline-code: rgba(24, 24, 27, 0.06);
+  --bg-blockquote: #f7f8fa;
+  --bg-backdrop: rgba(15, 17, 21, 0.42);
+
+  /* Ink */
+  --ink-primary: #141518;
+  --ink-secondary: #4a4e57;
+  --ink-muted: #7b808c;
+  --ink-faint: #a1a6b2;
+
+  /* Borders */
+  --border-subtle: #e7e7e2;
+  --border-default: #dcdcd5;
+  --border-strong: #c7c7be;
+
+  /* Editorial Accent (Cobalt Ink) */
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: rgba(37, 99, 235, 0.09);
+  --accent-soft-strong: rgba(37, 99, 235, 0.16);
+  --accent-ink: #1d4ed8;
+
+  /* Semantic Badges */
+  --badge-original-bg: rgba(15, 118, 110, 0.1);
+  --badge-original-ink: #0f766e;
+  --badge-booklet-bg: rgba(37, 99, 235, 0.09);
+  --badge-booklet-ink: #1d4ed8;
+  --badge-column-bg: rgba(180, 83, 9, 0.1);
+  --badge-column-ink: #b45309;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(15, 23, 42, 0.04);
+  --shadow-modal: 0 24px 64px rgba(15, 23, 42, 0.22), 0 4px 16px rgba(15, 23, 42, 0.08);
+
+  /* Code Syntax Highlighting (Light) */
+  --hl-comment: #6e7781;
+  --hl-keyword: #cf222e;
+  --hl-string: #0a3069;
+  --hl-number: #0550ae;
+  --hl-func: #8250df;
+  --hl-attr: #116329;
+  --hl-type: #953800;
+  --hl-meta: #57606a;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Surfaces (Refined Obsidian Carbon) */
+  --bg-canvas: #111214;
+  --bg-sidebar: #16181c;
+  --bg-surface: #1b1e23;
+  --bg-subtle: #21252b;
+  --bg-hover: #262b33;
+  --bg-topbar: rgba(17, 18, 20, 0.86);
+  --bg-code: #17191e;
+  --bg-code-header: #1e2128;
+  --bg-inline-code: rgba(255, 255, 255, 0.08);
+  --bg-blockquote: #171a1f;
+  --bg-backdrop: rgba(0, 0, 0, 0.68);
+
+  /* Ink */
+  --ink-primary: #f1f3f5;
+  --ink-secondary: #adb3bf;
+  --ink-muted: #767d8a;
+  --ink-faint: #525864;
+
+  /* Borders */
+  --border-subtle: #242830;
+  --border-default: #2e333d;
+  --border-strong: #414856;
+
+  /* Editorial Accent (Crisp Sky Blue) */
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --accent-soft: rgba(96, 165, 250, 0.12);
+  --accent-soft-strong: rgba(96, 165, 250, 0.2);
+  --accent-ink: #93c5fd;
+
+  /* Semantic Badges */
+  --badge-original-bg: rgba(45, 212, 191, 0.12);
+  --badge-original-ink: #5eead4;
+  --badge-booklet-bg: rgba(96, 165, 250, 0.13);
+  --badge-booklet-ink: #93c5fd;
+  --badge-column-bg: rgba(251, 191, 36, 0.12);
+  --badge-column-ink: #fcd34d;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.4);
+  --shadow-modal: 0 28px 72px rgba(0, 0, 0, 0.65);
+
+  /* Code Syntax Highlighting (Dark) */
+  --hl-comment: #768390;
+  --hl-keyword: #f47067;
+  --hl-string: #96d0ff;
+  --hl-number: #6cb6ff;
+  --hl-func: #dcbdfb;
+  --hl-attr: #8ddb8c;
+  --hl-type: #f69d50;
+  --hl-meta: #adbac7;
+}
+
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, monospace;
+
+  --topbar-height: 56px;
+  --sidebar-width: 292px;
+  --toc-width: 228px;
+  --content-max-width: 780px;
+  --content-wide-width: 1020px;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}

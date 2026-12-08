@@ -1,3 +1,6 @@
 .vitepress/cache
 .vitepress/dist
+dist
+public/data
+public/doc-media
 node_modules
