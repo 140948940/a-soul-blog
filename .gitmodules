@@ -1,10 +1,10 @@
 [submodule "blogs/LiYn"]
 	path = blogs/LiYn
-	url = git@github.com:140948940/blog.git
+	url = https://github.com/140948940/blog.git
 [submodule "blogs/xy-sea"]
 	path = blogs/xy-sea
-	url = git@github.com:140948940/xy-sea-blog.git
+	url = https://github.com/140948940/xy-sea-blog.git
 [submodule "blogs/NuggetsBooklet"]
 	path = blogs/NuggetsBooklet
-	url = git@github.com:140948940/NuggetsBooklet.git
+	url = https://github.com/140948940/NuggetsBooklet.git
 	branch = master

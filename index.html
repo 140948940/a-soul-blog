@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A SOUL BLOG · 技术博客与知识库归档</title>
+    <meta
+      name="description"
+      content="A SOUL 个人技术博客与前端知识库归档，聚合自研笔记与掘金小册、LiYn、xy-sea 等精选专栏文档。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="A SOUL BLOG" />
+    <meta
+      property="og:description"
+      content="个人技术博客与前端知识库归档，收录 2,100+ 篇前端与全栈技术文档。"
+    />
+    <meta property="og:url" content="https://140948940.github.io/a-soul-blog/" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      ;(function () {
+        try {
+          var saved = localStorage.getItem('asoul-theme')
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches
+          var theme =
+            saved === 'light' || saved === 'dark'
+              ? saved
+              : prefersDark
+                ? 'dark'
+                : 'light'
+          document.documentElement.setAttribute('data-theme', theme)
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light')
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
